@@ -1,0 +1,17 @@
+Using device: cuda
+CUDA available: True, count=1, name=NVIDIA GeForce RTX 4060
+>>> criterion is: <class 'torch.nn.modules.loss.CrossEntropyLoss'>
+[01/10] train_loss=2.4351, train_acc=0.29  val_loss=2.4305, val_acc=0.29  lr=1.00e-03
+[02/10] train_loss=2.2433, train_acc=0.34  val_loss=2.4083, val_acc=0.30  lr=1.00e-03
+[03/10] train_loss=2.1736, train_acc=0.36  val_loss=2.4532, val_acc=0.30  lr=1.00e-03
+[04/10] train_loss=2.1104, train_acc=0.37  val_loss=2.4919, val_acc=0.30  lr=1.00e-03
+[05/10] train_loss=2.0522, train_acc=0.39  val_loss=2.5239, val_acc=0.30  lr=1.00e-03
+[06/10] train_loss=1.9900, train_acc=0.41  val_loss=2.5589, val_acc=0.30  lr=1.00e-03
+[07/10] train_loss=1.9322, train_acc=0.43  val_loss=2.5669, val_acc=0.29  lr=1.00e-03
+[08/10] train_loss=1.8800, train_acc=0.44  val_loss=2.7244, val_acc=0.29  lr=1.00e-03
+[09/10] train_loss=1.8338, train_acc=0.45  val_loss=2.7261, val_acc=0.29  lr=1.00e-03
+[10/10] train_loss=1.7900, train_acc=0.47  val_loss=2.7638, val_acc=0.29  lr=1.00e-03
+Test(all): loss=2.7448, acc=0.28
+
+
+[stderr]

@@ -1,0 +1,11 @@
+
+usage: Classification experiments [-h] --dataset {dryad,topcoder}
+                                  [--input_field {X,X_s}] --preprocess
+                                  {raw,modwt,poisson_dev,snr_levels,bg_removal}
+                                  [--snr_split {none,median}] --model
+                                  {mlp,cnn,cnn_deep,ca_cnn}
+                                  [--subset_classes SUBSET_CLASSES]
+                                  [--epochs EPOCHS] [--batch_size BATCH_SIZE]
+                                  [--lr LR] [--device DEVICE]
+                                  [--snr_threshold SNR_THRESHOLD]
+Classification experiments: error: argument --model: invalid choice: 'resnet1d50' (choose from 'mlp', 'cnn', 'cnn_deep', 'ca_cnn')

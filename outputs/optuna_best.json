@@ -1,0 +1,9 @@
+{
+  "best_params": {
+    "model": "cnn_deep",
+    "lr": 0.0005,
+    "batch_size": 2048,
+    "epochs": 13
+  },
+  "best_value": 0.281592
+}

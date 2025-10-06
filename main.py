@@ -121,6 +121,12 @@ def main():
     # 6) Final test evaluation
     ts_loss, ts_acc = evaluate(model, test_loader, criterion, device)
 
+    # make test accuracy easy to parse by external sweep runners
+    try:
+        print(f"test_acc={ts_acc:.6f}")
+    except Exception:
+        pass
+
     # #
     # from sklearn.metrics import confusion_matrix
     # y_pred = model.predict(X_te)
