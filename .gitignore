@@ -1,0 +1,23 @@
+# Python venv
+.venv/
+__pycache__/
+*.pyc
+
+# Jupyter/IPython
+.ipynb_checkpoints/
+
+# Dataset and large files
+*.h5
+*.hdf5
+*.npz
+doi_10_7941_D1XC97__v20230530/
+
+# Results and logs
+runs/
+results/
+*.csv
+
+# OS/Editor
+.DS_Store
+Thumbs.db
+.vscode/
