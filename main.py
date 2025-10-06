@@ -40,6 +40,8 @@ def parse_args():
     p.add_argument('--lr',         type=float, default=LEARNING_RATE)
     p.add_argument('--device',     type=str,   default='auto',
         help="Device to use: 'auto' (default), 'cpu', 'cuda' or 'cuda:0' etc.")
+    p.add_argument('--snr_threshold', type=float, default=None,
+        help="Exclude all training/validation/test samples with y_snr < threshold")
     return p.parse_args()
 
 def main():
@@ -53,26 +55,28 @@ def main():
     )
     y_snr = y_snr_te
 
+
     # 2) Preprocess
     X_tr, X_va, X_te = preprocess_data(
         X_tr, X_va, X_te, args.preprocess, pp_cfg
     )
 
-    # --- 서브셋 필터링 ---
-    if args.subset_classes:
-        classes = [int(x) for x in args.subset_classes.split(',')]
-        # train/val/test 모두 필터
-        def filter_xy(X, y):
-            mask = np.isin(y, classes)
-            Xf, yf = X[mask], y[mask]
-            # new label은 0..len(classes)-1 로 remapping
-            mapping = {orig:i for i,orig in enumerate(classes)}
-            yf = np.array([mapping[v] for v in yf], dtype=int)
-            return Xf, yf
+    # --- SNR 필터링 ---
+    snr_threshold = getattr(args, 'snr_threshold', None)
+    if snr_threshold is not None:
+        from utils import filter_by_snr
+        X_tr, y_tr = filter_by_snr(X_tr, y_tr, y_snr_tr, snr_threshold)
+        X_va, y_va = filter_by_snr(X_va, y_va, y_snr_va, snr_threshold)
+        X_te, y_te = filter_by_snr(X_te, y_te, y_snr, snr_threshold)
+        print(f"SNR filtering: threshold={snr_threshold}")
 
-        X_tr, y_tr = filter_xy(X_tr, y_tr)
-        X_va, y_va = filter_xy(X_va, y_va)
-        X_te, y_te = filter_xy(X_te, y_te)
+    # --- 서브셋 클래스 필터링 ---
+    if args.subset_classes:
+        from utils import filter_by_classes
+        classes = [int(x) for x in args.subset_classes.split(',')]
+        X_tr, y_tr = filter_by_classes(X_tr, y_tr, classes)
+        X_va, y_va = filter_by_classes(X_va, y_va, classes)
+        X_te, y_te = filter_by_classes(X_te, y_te, classes)
         print(f"Using subset classes: {classes} → labels remapped 0~{len(classes)-1}")
 
     # 3) Prepare DataLoaders

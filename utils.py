@@ -1,3 +1,24 @@
+def filter_by_snr(X, y, y_snr, threshold):
+    """
+    SNR 값이 threshold 이상인 샘플만 반환합니다.
+    y_snr가 None이면 아무것도 하지 않음.
+    """
+    if y_snr is None or threshold is None:
+        return X, y
+    mask = y_snr >= threshold
+    return X[mask], y[mask]
+
+def filter_by_classes(X, y, classes):
+    """
+    지정한 classes에 해당하는 샘플만 남기고, label을 0~N-1로 재매핑합니다.
+    """
+    if not classes:
+        return X, y
+    mask = np.isin(y, classes)
+    Xf, yf = X[mask], y[mask]
+    mapping = {orig: i for i, orig in enumerate(classes)}
+    yf = np.array([mapping[v] for v in yf], dtype=int)
+    return Xf, yf
 # -- utils.py --
 """Utility functions: dataset loading, config, and result saving."""
 
